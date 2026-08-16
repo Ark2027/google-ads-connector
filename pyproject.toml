@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "google-ads-connector"
+version = "1.0.0"
+description = "Pulls ten Google Ads reports into a single normalized JSON payload, with credential and PII scrubbing built in."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Mark Pease" }]
+keywords = ["google-ads", "reporting", "marketing-analytics", "api-client"]
+classifiers = [
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = ["google-ads>=25.0.0"]
+
+[project.urls]
+Repository = "https://github.com/Ark2027/google-ads-connector"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["google_ads_connector"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"

@@ -1,0 +1,31 @@
+# Credentials — never commit these.
+config/google_ads_local.json
+config/google_ads_oauth_client.json
+config/google_ads_user_credentials.json
+config/google_ads_oauth_url.txt
+config/google_ads_oauth_status.json
+config/google-ads.yaml
+*.pem
+*.key
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# OS / editor / tooling
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

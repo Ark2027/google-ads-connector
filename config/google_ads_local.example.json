@@ -1,0 +1,57 @@
+{
+  "_comment": "Copy to google_ads_local.json and fill in. That file is gitignored. Credentials are better supplied as environment variables; values here are only a fallback.",
+
+  "enabled": true,
+  "customer_id": "Google Ads customer ID, digits only",
+  "login_customer_id": "Optional manager account ID, digits only",
+  "developer_token": "Google Ads API developer token",
+
+  "lookback_days": 30,
+  "end_offset_days": 1,
+  "timezone": "America/Chicago",
+
+  "_tenant_prefixes": "Maps the prefix in a '<tenant>-<market>, <ST>' campaign name to a readable label. Unknown prefixes pass through unchanged.",
+  "tenant_prefixes": {
+    "NWP": "Northwest Partners",
+    "GLC": "Great Lakes Collective",
+    "SWA": "Southwest Alliance"
+  },
+
+  "_milestones": "Conversion actions treated as funnel steps. 'match' is a substring of the conversion action name; the deepest match wins so partial names resolve correctly.",
+  "milestones": [
+    { "match": "completed_signup", "label": "Signup milestone", "depth": 1 },
+    { "match": "completed_contact", "label": "Contact info milestone", "depth": 2 },
+    { "match": "completed_application", "label": "Application milestone", "depth": 3 }
+  ],
+
+  "_application_milestone_action_contains": "Only conversion actions containing one of these are counted. Defaults to the milestone match strings.",
+  "application_milestone_action_contains": [
+    "completed_signup",
+    "completed_contact",
+    "completed_application"
+  ],
+
+  "_search_themes": "Intent buckets for the search-term report. First rule whose keyword appears in the term wins; 'read' is the recommendation shown next to the numbers.",
+  "search_themes": [
+    {
+      "theme": "Comparison shopping",
+      "keywords": ["vs", "compare", "alternative", "review", "best"],
+      "read": "Late-stage intent. Check whether landing pages answer the comparison directly."
+    },
+    {
+      "theme": "Price intent",
+      "keywords": ["price", "pricing", "cost", "cheap", "quote", "fee"],
+      "read": "Strong intent but price-sensitive. Watch cost per conversion before scaling spend."
+    },
+    {
+      "theme": "Free or no-cost intent",
+      "keywords": ["free", "grant", "no cost", "discount"],
+      "read": "High volume, often low fit for paid products. Confirm milestone depth before scaling."
+    },
+    {
+      "theme": "Adjacent use case",
+      "keywords": ["wholesale", "commercial", "bulk", "enterprise"],
+      "read": "Segment separately so unrelated use cases do not inflate top-of-funnel metrics."
+    }
+  ]
+}

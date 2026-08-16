@@ -1,0 +1,140 @@
+{
+  "_note": "Trimmed example of what collect_google_ads() returns. Numbers are made up. Most list fields are cut to two rows here; the real payload carries up to the per-report limits noted in the README.",
+
+  "available": true,
+  "data_available": true,
+  "refresh_status": "fresh_with_warnings",
+  "source": "Google Ads API",
+  "dateRange": "2026-07-15 - 2026-08-13",
+  "timezone": "America/Chicago",
+  "last_attempted_refresh_at": "2026-08-14T09:02:11.480312+00:00",
+  "last_successful_refresh_at": "2026-08-14T09:02:11.480312+00:00",
+
+  "account": { "name": "Example Multi-Location Account" },
+
+  "totals": {
+    "impressions": 412870,
+    "clicks": 9134,
+    "interactions": 9134,
+    "conversions": 218.0,
+    "conversionRate": 0.0239,
+    "ctr": 0.0221,
+    "avgCpc": 1.87,
+    "cost": 17080.58,
+    "costPerConversion": 78.35,
+    "enabledCampaignsInWindow": 6,
+    "visibleCampaigns": 9
+  },
+
+  "campaigns": [
+    {
+      "campaign": "NWP-Portland, OR",
+      "adGroup": "Portland core",
+      "tenant": "Northwest Partners",
+      "market": "Portland, OR",
+      "state": "OR",
+      "status": "Enabled",
+      "budget": 120.0,
+      "optimizationScore": 0.78,
+      "impressions": 148220,
+      "clicks": 3410,
+      "interactions": 3410,
+      "ctr": 0.023,
+      "avgCpc": 1.74,
+      "cost": 5933.4,
+      "conversionRate": 0.0281,
+      "conversions": 96.0,
+      "costPerConversion": 61.81,
+      "bidStrategy": "Maximize Conversions"
+    },
+    {
+      "campaign": "GLC-Milwaukee, WI",
+      "adGroup": "Milwaukee core",
+      "tenant": "Great Lakes Collective",
+      "market": "Milwaukee, WI",
+      "state": "WI",
+      "status": "Enabled",
+      "budget": 90.0,
+      "optimizationScore": 0.61,
+      "impressions": 96540,
+      "clicks": 1980,
+      "interactions": 1980,
+      "ctr": 0.0205,
+      "avgCpc": 2.11,
+      "cost": 4177.8,
+      "conversionRate": 0.0182,
+      "conversions": 36.0,
+      "costPerConversion": 116.05,
+      "bidStrategy": "Target CPA"
+    }
+  ],
+
+  "conversions": [
+    { "action": "completed_application", "category": "SUBMIT_LEAD_FORM", "conversions": 74.0, "allConversions": 81.0, "stage": "Application milestone", "weight": 3 },
+    { "action": "completed_contact", "category": "SUBMIT_LEAD_FORM", "conversions": 144.0, "allConversions": 158.0, "stage": "Contact info milestone", "weight": 2 }
+  ],
+
+  "searchThemes": [
+    {
+      "theme": "Free or no-cost intent",
+      "examples": "free trial software; no cost setup; grant for equipment",
+      "clicks": 2840,
+      "cost": 4120.5,
+      "conversions": 18.0,
+      "read": "High volume, often low fit for paid products. Confirm milestone depth before scaling."
+    },
+    {
+      "theme": "Price intent",
+      "examples": "pricing plans; how much does it cost; quote",
+      "clicks": 1610,
+      "cost": 3890.25,
+      "conversions": 71.0,
+      "read": "Strong intent but price-sensitive. Watch cost per conversion before scaling spend."
+    }
+  ],
+
+  "searchTerms": [
+    { "term": "pricing plans", "campaign": "NWP-Portland, OR", "clicks": 210, "cost": 402.9, "conversions": 11.0 },
+    { "term": "[redacted search term]", "campaign": "GLC-Milwaukee, WI", "clicks": 3, "cost": 6.4, "conversions": 0.0 }
+  ],
+
+  "devices": [
+    { "device": "Mobile", "campaign": "NWP-Portland, OR", "tenant": "Northwest Partners", "impressions": 91200, "clicks": 2240, "ctr": 0.0246, "avgCpc": 1.62, "cost": 3628.8, "conversionRate": 0.0223, "conversions": 50.0, "costPerConversion": 72.58 },
+    { "device": "Desktop", "campaign": "NWP-Portland, OR", "tenant": "Northwest Partners", "impressions": 47010, "clicks": 1010, "ctr": 0.0215, "avgCpc": 1.98, "cost": 1999.8, "conversionRate": 0.0396, "conversions": 40.0, "costPerConversion": 49.99 }
+  ],
+
+  "landingPages": [
+    { "page": "example.com/lp/spring", "title": "Primary campaign landing page", "clicks": 4120, "cost": 7480.2, "conversions": 128.0 },
+    { "page": "example.com/pricing", "title": "Pricing page", "clicks": 1340, "cost": 2610.4, "conversions": 44.0 }
+  ],
+
+  "periodComparison": {
+    "previousRange": "2026-06-15 - 2026-07-14",
+    "impressionsDelta": 38420,
+    "costDelta": 1204.66,
+    "conversionsDelta": -12.0,
+    "biggestChanges": [
+      { "campaign": "GLC-Milwaukee, WI", "costDelta": 890.4, "percentDelta": 0.271, "status": "Spend up" },
+      { "campaign": "SWA-Phoenix, AZ", "costDelta": -412.1, "percentDelta": -0.184, "status": "Spend down" }
+    ],
+    "googleInsight": "API-derived comparison against the immediately preceding window; Google Ads UI insight cards may use different comparison ranges."
+  },
+
+  "diagnostics": [
+    { "label": "API query coverage", "status": "Partial", "detail": "One or more optional Google Ads reports failed; available reports were still cached." },
+    { "label": "Optimization score", "status": "69.5%", "detail": "Average optimization score across active-cost campaigns in the selected window." }
+  ],
+
+  "creative": {
+    "adType": "Responsive Search Ad",
+    "visibleStrength": "Good",
+    "activeRows": 14,
+    "sharedLandingPath": "Captured from landing page report",
+    "primaryMessage": "Creative text is intentionally not stored in the reporting cache.",
+    "adStrengthCounts": { "Good": 9, "Average": 4, "Excellent": 1 }
+  },
+
+  "issues": [
+    { "source": "Google Ads API", "severity": "warning", "message": "auction insight query failed: PermissionDenied: [redacted-refresh-token]" }
+  ]
+}
