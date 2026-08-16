@@ -1,4 +1,4 @@
-"""Unit tests for the pure transform and parsing logic.
+﻿"""Unit tests for the pure transform and parsing logic.
 
 These cover everything that does not require the Google Ads API: numeric
 coercion, credential scrubbing, campaign name parsing, intent theming and
@@ -59,19 +59,19 @@ class CredentialScrubbingTests(unittest.TestCase):
     """The Google Ads API sometimes echoes credentials back inside error text."""
 
     def test_refresh_token_is_redacted(self) -> None:
-        message = scrub_error(Exception("auth failed for 1//0eXaMpLe-token_value123"))
+        message = scrub_error(Exception("auth failed for 1//NOT_A_REAL_TOKEN_FOR_TESTS"))
         self.assertIn("[redacted-refresh-token]", message)
-        self.assertNotIn("0eXaMpLe", message)
+        self.assertNotIn("NOT_A_REAL_TOKEN", message)
 
     def test_access_token_is_redacted(self) -> None:
-        message = scrub_error(Exception("bad grant ya29.A0ARrdaM-secret_value"))
+        message = scrub_error(Exception("bad grant ya29.NOT_A_REAL_TOKEN_FOR_TESTS"))
         self.assertIn("[redacted-access-token]", message)
-        self.assertNotIn("A0ARrdaM", message)
+        self.assertNotIn("NOT_A_REAL_TOKEN", message)
 
     def test_client_secret_is_redacted(self) -> None:
-        message = scrub_error(Exception("client_secret=GOCSPX-abc123def456"))
+        message = scrub_error(Exception("client_secret=NOT_A_REAL_SECRET_FOR_TESTS"))
         self.assertIn("[redacted]", message)
-        self.assertNotIn("GOCSPX-abc123def456", message)
+        self.assertNotIn("NOT_A_REAL_SECRET", message)
 
     def test_message_is_truncated(self) -> None:
         self.assertLessEqual(len(scrub_error(Exception("x" * 5000))), 700)
