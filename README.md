@@ -1,5 +1,7 @@
 # Google Ads Reporting Connector
 
+[![tests](https://github.com/Ark2027/google-ads-connector/actions/workflows/tests.yml/badge.svg)](https://github.com/Ark2027/google-ads-connector/actions/workflows/tests.yml)
+
 Pulls ten reports out of the Google Ads API, cleans them up, and returns one JSON payload you can cache and render however you like.
 
 I wrote this because I was running ads across a set of partner organizations, each with their own campaigns and markets, and the Google Ads UI is not built for that question. It shows you the account. I needed to know which *partner* was working, in which city, and whether the people clicking were getting anywhere near the end of the form. Exporting to a spreadsheet every week got old fast.
