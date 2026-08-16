@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      # The google-ads client is not installed. The tests cover the pure
+      # transform and scrubbing logic, which should not need it, and running
+      # them bare is what proves that separation holds.
+      - name: Install test dependencies
+        run: pip install pytest
+
+      - name: Unit tests
+        run: python tests/test_google_ads_connector.py
+
+      - name: Example config is valid JSON
+        run: python -c "import json; json.load(open('config/google_ads_local.example.json'))"
+
+      - name: Example payload is valid JSON
+        run: python -c "import json; json.load(open('docs/example_payload.json'))"
