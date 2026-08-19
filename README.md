@@ -91,8 +91,27 @@ Miss one and you don't get an exception. You get `refresh_status: "config_missin
 
 ## Setup
 
+Needs Python 3.11 or newer.
+
 ```bash
+git clone https://github.com/Ark2027/google-ads-connector
+cd google-ads-connector
+
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+
 pip install -r requirements.txt
+```
+
+**You can run the test suite right here, with no Google account and no credentials:**
+
+```bash
+python tests/test_google_ads_connector.py
+```
+
+That exercises the report builders, the credential scrubbing, and the parsing against fixtures. Pulling live data needs the OAuth handshake:
+
+```bash
 python scripts/google_ads_oauth_flow.py
 ```
 
